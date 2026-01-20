@@ -1,0 +1,324 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  background: url("../img/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #444;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #e8ecff;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #7aa2ff;
+  font-weight: 600;
+}
+
+.brand-img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+/* ===== NAV ===== */
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: 0.25s ease;
+  color: #555;
+}
+
+.nav-links a:hover {
+  background: #ffe6f1;
+  color: #ff8fbd;
+}
+
+.nav-links .active {
+  background: #e6edff;
+  color: #6c8cff;
+}
+
+/* ===== HAMBURGUESA ===== */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #7aa2ff;
+}
+
+/* ===== HERO ===== */
+.hero {
+  width: 100%;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-inner h1 {
+  font-size: 40px;
+  color: #6c8cff;
+  font-weight: 600;
+}
+
+.hero-inner p {
+  font-size: 18px;
+  color: #777;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ===== SECCIONES ===== */
+.section-bg {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 22px;
+  margin-top: 30px;
+}
+
+.section-bg h2 {
+  color: #6c8cff;
+  font-weight: 600;
+}
+
+/* ===== PROMOS / TRATAMIENTOS (CON ANIMACIONES AJUSTADAS) ===== */
+.promos-grid,
+.treat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 700px;
+  margin: 18px auto 0;
+}
+
+.promo-card,
+.treat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(122,162,255,0.18);
+  border-left: 5px solid #ffb3d9;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.78s ease forwards; /* 30% más lento (0.6s * 1.3 = 0.78s) */
+  transition: all 0.39s ease; /* 30% más lento (0.3s * 1.3 = 0.39s) */
+}
+
+.promo-card:nth-child(1), .treat-card:nth-child(1) { animation-delay: 0.13s; } /* 30% más lento */
+.promo-card:nth-child(2), .treat-card:nth-child(2) { animation-delay: 0.26s; }
+.promo-card:nth-child(3), .treat-card:nth-child(3) { animation-delay: 0.39s; }
+.promo-card:nth-child(4), .treat-card:nth-child(4) { animation-delay: 0.52s; }
+
+.promo-card:hover,
+.treat-card:hover {
+  transform: translateY(-6px) scale(1.02); /* Elevación mantida + aumento de tamaño del 2% */
+  box-shadow: 0 15px 32px rgba(122,162,255,0.28);
+  border-left-color: #ff8fbd;
+}
+
+.promo-card h3,
+.treat-card h4 {
+  margin-bottom: 6px;
+  color: #6c8cff;
+}
+
+.price,
+.precio {
+  margin-top: 10px;
+  font-weight: 600;
+  color: #ff8fbd;
+  transition: color 0.39s ease; /* 30% más lento */
+}
+
+.promo-card:hover .price,
+.treat-card:hover .precio {
+  color: #e66ba8;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== FORMULARIOS ===== */
+.booking form,
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(255,143,189,0.22);
+  max-width: 700px;
+  margin: 20px auto;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  color: #555;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e6edff;
+  border-radius: 10px;
+  margin-top: 6px;
+  background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #7aa2ff;
+  outline: none;
+}
+
+/* ===== GALERÍA (SIN TOCAR TAMAÑOS) ===== */
+.gallery-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(122,162,255,0.2);
+}
+
+/* ===== NOSOTROS (NO SE RECORTAN) ===== */
+.team-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  text-align: center;
+}
+
+.team img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: white;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(255,143,189,0.25);
+}
+
+/* ===== CONTACTO ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.map {
+  margin-top: 15px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  margin-top: 40px;
+  background: rgba(255,255,255,0.9);
+  padding: 24px 0;
+  text-align: center;
+  color: #6c8cff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: rgba(255,255,255,0.95);
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    gap: 15px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    height: 50vh;
+  }
+}
+
+@media (max-width: 500px) {
+  .brand-img {
+    width: 38px;
+    height: 38px;
+  }
+  .promo-card,
+  .treat-card {
+    padding: 16px;
+  }
+}

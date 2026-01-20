@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lotus Spa - Promociones</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+
+  <!-- Botón audio -->
+  <style>
+    .audio-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 999;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 AUDIO -->
+<audio id="spaAudio" loop>
+  <source src="musica/audio.mp3" type="audio/mpeg">
+</audio>
+
+<button class="audio-control" id="audioBtn">🔇</button>
+
+<header class="site-header">
+  <nav class="navbar container">
+    <a class="brand" href="index.html">
+      <img src="img/logo.jpg" class="brand-img" alt="Logo Lotus Spa">
+      <span class="brand-name">Lotus Spa</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a class="active" href="promociones.html">Promociones</a></li>
+      <li><a href="tratamientos.html">Tratamientos</a></li>
+      <li><a href="reservaciones.html">Reservaciones</a></li>
+      <li><a href="galeria.html">Galería</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="section-bg">
+    <h2>Promociones</h2>
+    <p class="muted">Aprovecha nuestras ofertas especiales.</p>
+
+    <!-- 🌟 PROMO DESTACADA -->
+    <div class="promo-feature">
+      <h3>🏋️‍♂️ Alianza Gym + Lotus Spa</h3>
+      <p class="muted">
+        Entrena fuerte, recupérate mejor.  
+        El descanso también es parte del progreso.
+      </p>
+
+      <ul class="muted">
+        <li>✔ Gimnasio de 2 plantas</li>
+        <li>✔ Zona de fuerza y musculación</li>
+        <li>✔ Área de cardio</li>
+        <li>✔ Zona de box</li>
+        <li>✔ Instructores certificados</li>
+        <li>✔ Regaderas y área de recuperación</li>
+      </ul>
+
+      <p class="price">
+        🎁 <strong>15% de descuento permanente</strong> en tratamientos de spa
+      </p>
+
+      <p class="small">
+        Aplica presentando credencial vigente del gimnasio
+      </p>
+    </div>
+
+    <!-- 🔥 PROMOCIONES -->
+    <div class="promos-grid">
+
+      <article class="promo-card">
+        <h3>✨ 2x1 Masaje Relajante</h3>
+        <p>Ideal para venir acompañado.</p>
+        <p class="price">Antes $600 · Ahora $450</p>
+      </article>
+
+      <article class="promo-card">
+        <h3>💧 Facial Hidratante</h3>
+        <p>Limpieza profunda + nutrición.</p>
+        <p class="price">20% de descuento</p>
+      </article>
+
+      <article class="promo-card">
+        <h3>🌿 Exfoliación Corporal</h3>
+        <p>Piel suave y renovada.</p>
+        <p class="price">$350</p>
+      </article>
+
+      <article class="promo-card">
+        <h3>💖 Paquete Pareja</h3>
+        <p>Masaje doble + aromaterapia.</p>
+        <p class="price">$999</p>
+      </article>
+
+      <!-- 💪 RECUPERACIÓN DEPORTIVA -->
+      <article class="promo-card">
+        <h3>💪 Recuperación Deportiva</h3>
+        <p>Ideal después de entrenamientos intensos.</p>
+        <ul class="muted">
+          <li>✔ Reduce fatiga muscular</li>
+          <li>✔ Mejora movilidad</li>
+          <li>✔ Prevención de lesiones</li>
+        </ul>
+        <p class="price">15% de descuento</p>
+      </article>
+
+      <!-- 🚿 POST WORKOUT -->
+      <article class="promo-card">
+        <h3>🚿 Post-Workout Relax</h3>
+        <p>Entrena, dúchate y relájate.</p>
+        <p class="price">Masaje + aromaterapia · $399</p>
+      </article>
+
+      <!-- 🥊 BOX -->
+      <article class="promo-card">
+        <h3>🥊 Box & Recovery</h3>
+        <p>Para entrenamientos de alto impacto.</p>
+        <p class="price">Masaje profundo · 10% OFF</p>
+      </article>
+
+    </div>
+
+    <p class="small muted" style="text-align:center; margin-top:20px;">
+      El entrenamiento construye el cuerpo,  
+      la recuperación lo mantiene fuerte.
+    </p>
+
+    <div class="form-actions">
+      <a href="reservaciones.html" class="btn btn-primary">
+        Reservar Promoción
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p class="small">© 2025 Lotus Spa.</p>
+</footer>
+
+<!-- 🎧 AUDIO SCRIPT -->
+<script>
+  const audio = document.getElementById("spaAudio");
+  const btn = document.getElementById("audioBtn");
+
+  document.addEventListener("click", () => {
+    audio.play().catch(() => {});
+  }, { once: true });
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    audio.muted = !audio.muted;
+    btn.textContent = audio.muted ? "🔇" : "🔊";
+  });
+</script>
+
+</body>
+</html>

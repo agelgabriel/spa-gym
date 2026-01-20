@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<body>
+
+<audio id="spaAudio" loop>
+  <source src="musica/audio.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("spaAudio");
+
+  // Empieza muteado (regla del navegador)
+  audio.muted = true;
+
+  // Intento de reproducción
+  audio.play().catch(() => {});
+
+  window.addEventListener("message", (e) => {
+    if (e.data === "startAudio") {
+      audio.muted = false;
+      audio.play();
+      localStorage.setItem("audioStarted", "true");
+    }
+
+    if (e.data === "toggleAudio") {
+      audio.muted = !audio.muted;
+    }
+  });
+</script>
+
+</body>
+</html>
